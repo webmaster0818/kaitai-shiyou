@@ -7,9 +7,10 @@ import Cite from '@/components/Cite'
 import Lead from '@/components/Lead'
 import Faq from '@/components/Faq'
 import EstimateCta from '@/components/EstimateCta'
-import { hojokin, PREFS, noDedicated, prefNotes, HOJOKIN_CHECKED } from '@/data/hojokin'
+import { prefectures } from '@/data/prefectures'
+import { hojokin, PREFS, noDedicated, prefNotes, HOJOKIN_CHECKED, HOJOKIN_FIRST_CHECKED, HOJOKIN_CHANGES } from '@/data/hojokin'
 
-// 空き家解体の補助金。国の仕組みは国交省、各制度は自治体の公式ページで 2026-12-04 に確認（data/hojokin.ts）。
+// 空き家解体の補助金。国の仕組みは国交省、各制度は自治体の公式ページで 2026-12-04 に確認し、2026-12-21 に全20制度を再確認（data/hojokin.ts）。
 // 「受付中」とは書かない（受付状況は日々変わる）。公式に書かれている受付期間・終了の表示をそのまま載せる。
 const MLIT_KKR = 'https://www.kkr.mlit.go.jp/kensei/jutaku/ol9a8v0000035gqj-att/r7_2_2.pdf'
 const MLIT_PRESS = 'https://www.mlit.go.jp/report/press/house03_hh_000257.html'
@@ -40,7 +41,7 @@ const faq: { q: string; a: string }[] = [
   { q: '解体工事を契約した後に、補助金を申請できますか。', a: '多くの制度では、交付決定の前に契約・着工すると補助の対象外になります。羽曳野市は「除却工事を先に着手（契約）されますと補助対象にはなりません」と案内しています。解体を決めたら、業者と契約する前に、自治体の窓口に相談してください。' },
   { q: '国の補助金を直接申請できますか。', a: '国の空き家対策総合支援事業は、市区町村が行う補助に対して国が支援する仕組みです。所有者が除却する場合の負担割合は国2/5・地方公共団体2/5・所有者1/5とされています。所有者は、お住まいの市区町村の制度に申請します。市区町村に制度がない場合は、この仕組みを利用できません。' },
   { q: 'どの業者に頼んでも補助金は使えますか。', a: '制度によって施工業者の条件が異なります。当サイトで確かめた範囲では、建設業許可または解体工事業登録のある業者に限る制度、市内に本社・営業所がある業者に限る制度があります。業者に見積もりを頼む前に、制度の要件を確かめてください。登録・許可の確かめ方は「解体工事業者の登録名簿の調べ方」でご説明しています。' },
-  { q: '補助金の受付はいつ始まりますか。', a: '当サイトで確かめた制度では、4月から5月に受付を始め、予算に達した時点で終了するものが多くありました。令和8年度は、12月4日時点で受付を終了している制度も多くあります。翌年度の受付時期は、各自治体の公式ページや広報でご確認ください。' },
+  { q: '補助金の受付はいつ始まりますか。', a: '当サイトで確かめた制度では、4月から5月に受付を始め、予算に達した時点で終了するものが多くありました。令和8年度は、12月21日時点で受付を終了している制度も多くあります。翌年度の受付時期は、各自治体の公式ページや広報でご確認ください。' },
 ]
 
 export default function Page() {
@@ -95,7 +96,7 @@ export default function Page() {
         const rows = hojokin.filter((h) => h.pref === pref)
         const pn = prefNotes.find((p) => p.pref === pref)
         return (
-          <section key={pref}>
+          <section key={pref} id={`hj-${prefectures.find((p) => p.name === pref)?.slug}`} className="scroll-mt-4">
             <h3 className="font-bold mt-6 text-lg">{pref}</h3>
             {pn && <p className="mt-1 text-sm">{pn.note}（<a href={pn.url} {...ext}>公式ページ</a>）</p>}
             <div className="overflow-x-auto mt-2">
@@ -123,7 +124,16 @@ export default function Page() {
           </section>
         )
       })}
-      <p className="text-xs text-neutral-500 mt-2">（出典：表中の各自治体の公式ページ・公式PDF。{fmtDate(HOJOKIN_CHECKED)}確認。愛知県の県のサイトは確認日にアクセスできなかったため、県の制度は確かめていません）</p>
+      <p className="text-xs text-neutral-500 mt-2">（出典：表中の各自治体の公式ページ・公式PDF。{fmtDate(HOJOKIN_CHECKED)}確認。愛知県の県の制度は確かめていません。{fmtDate(HOJOKIN_FIRST_CHECKED)}は県のサイトにアクセスできず、{fmtDate(HOJOKIN_CHECKED)}の再確認は表の制度だけを対象としたためです）</p>
+
+      <h3 className="font-bold mt-6 text-lg">{fmtDate(HOJOKIN_CHECKED)}の再確認で更新した項目</h3>
+      <p className="mt-1 text-sm">表の{total}制度は{fmtDate(HOJOKIN_FIRST_CHECKED)}に初めて確認し、{fmtDate(HOJOKIN_CHECKED)}にすべての公式ページを開いて再確認しました。内容を更新した制度は次の{HOJOKIN_CHANGES.length}件です。ほかの制度は、前回から変更がないことを確認しています。</p>
+      <div className="overflow-x-auto mt-2">
+        <table className="min-w-[640px] w-full text-sm border border-neutral-200 bg-white">
+          <thead className="bg-neutral-50"><tr>{['自治体', '前回の掲載内容', '更新後'].map((h) => <th key={h} className="text-left p-2 font-medium border-b border-neutral-200">{h}</th>)}</tr></thead>
+          <tbody>{HOJOKIN_CHANGES.map((c) => <tr key={c.city} className="border-t border-neutral-200 align-top"><td className="p-2 font-bold whitespace-nowrap">{c.city}</td><td className="p-2">{c.before}</td><td className="p-2">{c.after}</td></tr>)}</tbody>
+        </table>
+      </div>
 
       <h3 className="font-bold mt-6 text-lg">空き家の除却に特化した補助が確認できなかった主な都市</h3>
       <ul className="list-disc pl-5 space-y-2 mt-2 text-sm">

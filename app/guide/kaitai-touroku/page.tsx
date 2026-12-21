@@ -5,6 +5,7 @@ import ArticleToc from '@/components/ArticleToc'
 import { SourceBlock } from '@/components/SourceBlock'
 import Cite from '@/components/Cite'
 import Lead from '@/components/Lead'
+import { meibo as regs } from '@/data/kaitai-meibo'
 import Faq from '@/components/Faq'
 
 // 解体工事業者の登録名簿の調べ方。10都道府県の名簿の公開形式・時点・件数と、転載の可否（各県の名簿ページ・サイトポリシーの記載）を 2026-12-04 に確認。
@@ -23,19 +24,6 @@ export const metadata: Metadata = {
   description: '解体工事業者の登録・許可を公的な名簿で確かめる方法を解説します。10都道府県の解体工事業者登録名簿の公開形式・時点・件数・転載の条件、建設業許可（500万円以上）との違い、国土交通省の許可業者検索とネガティブ情報等検索サイトの使い方を、2026年12月4日に公式サイトで確かめてまとめています。',
 }
 
-type Reg = { pref: string; format: string; asof: string; count: string; url: string; reuse: string }
-const regs: Reg[] = [
-  { pref: '北海道', format: 'PDF（振興局別）', asof: '令和8年10月31日現在', count: '542件', url: 'https://www.pref.hokkaido.lg.jp/kn/ksk/kenjohp/sinsa/kaitai.html', reuse: 'CC BY（北海道のサイトポリシー・名簿ページにCC-BYの表示）' },
-  { pref: '東京都', format: 'PDF', asof: '令和8年10月末時点', count: '2,344件', url: 'https://www.toshiseibi.metro.tokyo.lg.jp/ryokuchi_keikan/shoshigen/recy/6', reuse: '著作権法上認められた場合を除き無断の複製・転用は不可（サイトポリシー）' },
-  { pref: '神奈川県', format: 'Excel・PDF', asof: '令和8年11月末現在', count: '約1,580件', url: 'https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p449157.html', reuse: '「引用」等の著作権法上認められている範囲で利用可（サイトポリシー）' },
-  { pref: '埼玉県', format: 'Excel（県内・県外）', asof: '2026年10月分（ファイル名の表記）', count: '1,755件（県内1,018・県外737）', url: 'https://www.pref.saitama.lg.jp/a1002/shigoto/kensetsugyo/kensetsu/kaitai/index.html', reuse: '転載は各担当課の承認が必要（サイトポリシー）' },
-  { pref: '千葉県', format: 'Excel・PDF', asof: '令和8年11月20日現在', count: '約1,414件', url: 'https://www.pref.chiba.lg.jp/gikan/jigyousha/recycle/recycle/touroku.html', reuse: '著作権法上認められた場合を除き無断の複製・転用は不可（サイトポリシー）' },
-  { pref: '大阪府', format: 'Excel・PDF', asof: '令和8年3月31日現在', count: '約813件', url: 'https://www.pref.osaka.lg.jp/o130200/kenshin/kaitai/index.html', reuse: '名簿ページに商用利用・二次配布を許可しない旨の記載' },
-  { pref: '愛知県', format: '確認できず', asof: '確認できず', count: '確認できず', url: 'https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/dl-page-kaitaimeibo.html', reuse: '確認日にページを表示できず未確認' },
-  { pref: '福岡県', format: 'PDF', asof: '令和8年3月末現在', count: '476件', url: 'https://www.pref.fukuoka.lg.jp/contents/kaitai1.html', reuse: '著作権の帰属の記載のみで、転載を認める記載なし' },
-  { pref: '兵庫県', format: 'PDF', asof: '令和8年10月末現在', count: '579件', url: 'https://web.pref.hyogo.lg.jp/ks02/kaitai.html', reuse: '名簿ページに加工・変更したものの二次配布を許可しない旨の記載' },
-  { pref: '静岡県', format: 'PDF（登録番号順・市町順）', asof: '令和8年11月30日時点', count: '478件', url: 'https://www.pref.shizuoka.jp/machizukuri/kokyokoji/kensetsu/1003486/1028870.html', reuse: '著作権法上認められた場合を除き無断の複製・転用は不可（サイトポリシー）' },
-]
 
 const faq: { q: string; a: string }[] = [
   { q: '業者が名簿に載っていません。無登録の業者でしょうか。', a: '建設業許可（土木工事業・建築工事業・解体工事業）を受けている業者は、解体工事業の登録を受けなくても解体工事を請け負えます（建設リサイクル法第21条第1項）。登録名簿に載っていない場合は、国土交通省の建設業者・宅建業者等企業情報検索システムで許可を確かめてください。名簿は月1回や半年ごと、年1回などの頻度で更新されるため、新しく登録した業者が載っていないこともあります。業者に登録通知書や許可通知書の写しを見せてもらう方法もあります。' },

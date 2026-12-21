@@ -28,3 +28,52 @@ h2 { font-size: 1.2rem; font-weight: 700; margin-top: 2rem; margin-bottom: .5rem
 @keyframes mz-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes mz-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
 html, body { overflow-x: clip; }
+
+/* トップ（2026-12-22 作り替え）。ヒーローは高さを固定しない（スマホで上下が切れないように中身の高さに合わせる） */
+.kz-hero { width: 100vw; margin-left: calc(50% - 50vw); margin-top: -2rem; padding: 1.5rem 0 2rem; background: linear-gradient(180deg, #fdf1e8 0%, var(--paper) 100%); border-bottom: 1px solid #f1e4d8; }
+.kz-hero-inner { max-width: 64rem; margin: 0 auto; padding: 0 1rem; display: grid; gap: 1rem; grid-template-columns: 1fr; grid-template-areas: "text" "fig" "form"; }
+.kz-hero-text { grid-area: text; }
+.kz-hero-fig { grid-area: fig; position: relative; margin: 0; border-radius: 1.25rem; overflow: hidden; height: 120px; }
+.kz-hero-fig svg { object-fit: cover; }
+.kz-hero-form { grid-area: form; }
+@media (min-width: 768px) {
+  .kz-hero { padding: 2.5rem 0 3rem; }
+  .kz-hero-inner { grid-template-columns: 1.15fr .85fr; grid-template-areas: "text fig" "form form"; gap: 1.5rem 2rem; align-items: center; }
+  .kz-hero-fig { height: auto; aspect-ratio: 4 / 3; }
+}
+.kz-cap { position: absolute; right: 0; bottom: 0; padding: 1px 8px; font-size: 10px; color: #fff; background: rgba(0,0,0,.45); border-top-left-radius: 6px; }
+.kz-eyebrow { font-size: .72rem; letter-spacing: .12em; font-weight: 700; color: var(--accent); }
+.kz-h1 { margin-top: .4rem; font-size: clamp(1.35rem, 3.6vw, 2.1rem); line-height: 1.4; font-weight: 800; }
+.kz-finder { background: #fff; border: 1px solid #eadfd5; border-radius: 1rem; padding: 1rem 1.1rem 1.1rem; box-shadow: 0 18px 40px -28px rgba(124,45,18,.45); }
+.kz-btn { display: inline-block; border-radius: 999px; padding: .85rem 1.6rem; font-weight: 800; color: #fff; background: var(--accent); box-shadow: 0 8px 18px -10px rgba(194,65,12,.8); }
+.kz-btn:hover { filter: brightness(1.06); }
+.kz-stat { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1rem 1.1rem; }
+.kz-stat-num { font-size: 1.9rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.kz-stat-unit { font-size: .9rem; margin-left: .2rem; color: var(--ink); }
+.kz-stat-label { font-weight: 700; font-size: .9rem; margin-top: .2rem; }
+.kz-stat-note { font-size: .72rem; color: #6b7280; margin-top: .2rem; }
+.kz-map { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; max-width: 46rem; }
+.kz-map a { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: clamp(8px, 1.25vw, 12px); line-height: 1.1; border-radius: 5px; text-align: center; font-weight: 700; background: #e7e5e4; color: #57534e; }
+.kz-map a.is-on { background: var(--accent); color: #fff; }
+.kz-legend { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; background: #e7e5e4; vertical-align: -1px; margin-right: .3rem; }
+.kz-legend.is-on { background: var(--accent); }
+.kz-area { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1rem 1.1rem; }
+.kz-area:target { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(194,65,12,.15); }
+.kz-area-h { margin-top: .9rem; font-size: .8rem; font-weight: 700; color: var(--accent); border-bottom: 1px solid #f1e4d8; padding-bottom: .2rem; }
+.kz-estimate { margin-top: .6rem; border-radius: .75rem; background: #fdf1e8; border: 1px solid #f5d0b5; padding: .8rem .9rem; }
+.kz-flow { display: grid; gap: .75rem; counter-reset: none; }
+@media (min-width: 900px) { .kz-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.kz-flow-item { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1rem 1rem 1rem; }
+.kz-flow-n { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .1em; color: #fff; background: var(--accent); border-radius: 999px; padding: 0 .55rem; margin-bottom: .3rem; }
+.mz-char { display: inline-block; }
+.mz-shine { position: relative; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .kz-map a { transition: transform .15s ease, filter .15s ease; }
+  .kz-map a:hover { transform: scale(1.12); filter: brightness(1.05); }
+  .mz-char { animation: mz-char-up .6s cubic-bezier(.2,.7,.2,1) both; }
+  .mz-shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); animation: mz-shine 1.1s ease-out 1.8s both; pointer-events: none; }
+  .mz-shine:hover::after { animation: mz-shine .9s ease-out both; }
+}
+@keyframes mz-char-up { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes mz-shine { from { left: -60%; } to { left: 130%; } }
+.kz-hero-fig .mz-hero-img { height: 100%; }

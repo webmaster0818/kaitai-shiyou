@@ -6,14 +6,13 @@ import Footer from '@/components/Footer'
 import SiteMotion from '@/components/SiteMotion'
 import { site } from './site'
 
-// 公開前は検索に出さない（公開日に下の robots の1行を削除して index に切り替える）。
-// noindex はこの meta robots だけで行っている。public/_headers は置いていない（X-Robots-Tag は使わない）。
+// 2026-12-24 施主 mi26rock の公開 Yes により、公開前の meta robots（noindex, nofollow）を外して index に切り替えた。
+// public/_headers は置いていない（X-Robots-Tag は使わない）。404 ページだけ not-found.tsx で noindex。
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}｜家の解体の費用・補助金・手続きを公式資料で確かめる`, template: `%s｜${site.name}` },
   description: site.tagline,
   alternates: { canonical: './' },
-  robots: { index: false, follow: false },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
